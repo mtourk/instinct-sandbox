@@ -1,3 +1,4 @@
+Project status: stable release
 # instinct-sandbox
 
 A test repository created by Instinct. Nothing here is a real project.
