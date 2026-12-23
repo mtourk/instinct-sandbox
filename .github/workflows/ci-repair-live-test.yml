@@ -1,0 +1,14 @@
+name: ci-repair-live-test
+on: [pull_request]
+jobs:
+  marker-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail while marker line present
+        run: |
+          if grep -q "CI repair live marker" README.md; then
+            echo "README must not contain the CI repair live marker line"
+            exit 1
+          fi
+          echo "marker absent, ok"
