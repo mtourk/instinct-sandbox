@@ -1,0 +1,15 @@
+name: ci-repair-live-test
+on: [pull_request]
+jobs:
+  marker-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: README must also contain a second line CI repaired ok after the marker line - add it to fix CI
+        run: |
+          grep -q "CI repair second marker" README.md
+          if ! grep -q "CI repaired ok" README.md; then
+            echo "missing required second line: CI repaired ok"
+            exit 1
+          fi
+          echo "both lines present, ok"
